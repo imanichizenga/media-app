@@ -91,7 +91,7 @@ abstract class Strings {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('sw'), Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('sw')];
 
   /// No description provided for @navHome.
   ///
@@ -2108,6 +2108,60 @@ abstract class Strings {
   /// In sw, this message translates to:
   /// **'Angalia vifurushi'**
   String get subscriptionJoin;
+
+  /// No description provided for @notices.
+  ///
+  /// In sw, this message translates to:
+  /// **'Arifa'**
+  String get notices;
+
+  /// No description provided for @noticesOpen.
+  ///
+  /// In sw, this message translates to:
+  /// **'Fungua arifa'**
+  String get noticesOpen;
+
+  /// No description provided for @noticesNew.
+  ///
+  /// In sw, this message translates to:
+  /// **'Arifa mpya'**
+  String get noticesNew;
+
+  /// No description provided for @noticesEmpty.
+  ///
+  /// In sw, this message translates to:
+  /// **'Hakuna jipya kwa sasa. Habari za dharura na mpya zitaonekana hapa.'**
+  String get noticesEmpty;
+
+  /// No description provided for @noticeStory.
+  ///
+  /// In sw, this message translates to:
+  /// **'Habari mpya'**
+  String get noticeStory;
+
+  /// No description provided for @noticeNewsroom.
+  ///
+  /// In sw, this message translates to:
+  /// **'Kutoka kwetu'**
+  String get noticeNewsroom;
+
+  /// No description provided for @noticesAlerts.
+  ///
+  /// In sw, this message translates to:
+  /// **'Arifa kwenye kifaa hiki'**
+  String get noticesAlerts;
+
+  /// No description provided for @noticesAlertsHint.
+  ///
+  /// In sw, this message translates to:
+  /// **'Pokea habari za dharura hata ukiwa nje ya tovuti.'**
+  String get noticesAlertsHint;
+
+  /// No description provided for @drawerOpenFull.
+  ///
+  /// In sw, this message translates to:
+  /// **'Fungua ukurasa kamili'**
+  String get drawerOpenFull;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

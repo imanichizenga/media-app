@@ -218,3 +218,40 @@ def test_the_private_key_is_kept_sealed():
     assert "c" in PushKey.objects.get().private and webpush.b64u(private) not in json.dumps(
         PushKey.objects.get().private
     )
+
+
+def test_the_bell_lists_new_stories_with_breaking_news_marked(
+    make_staff, sent, django_capture_on_commit_callbacks
+):
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    editor = make_staff("editor_in_chief")
+    with django_capture_on_commit_callbacks(execute=True):
+        f.go(editor, f.post(editor, f.category("habari"), "Habari ya kawaida"), "publish")
+    soon = timezone.now() + timedelta(hours=1)
+    with django_capture_on_commit_callbacks(execute=True):
+        f.go(
+            editor, f.post(editor, f.category("siasa"), "Moto mkubwa sokoni", breaking_until=soon), "publish"
+        )
+    bell = Client().get(API + "notices?locale=sw")
+    assert bell["Cache-Control"].startswith("public")
+    assert [(n["kind"], n["title"]) for n in bell.json()["results"]] == [
+        ("breaking", "Moto mkubwa sokoni"),
+        ("story", "Habari ya kawaida"),
+    ]
+    assert Client().get(API + "notices?locale=en").json()["results"] == []
+
+
+def test_the_newsroom_tells_readers_something_of_its_own(admin_api, settings):
+    settings.ROOT_URLCONF = "config.urls_admin"
+    _, a = admin_api("editor_in_chief")
+    made = a.post(
+        "notices", {"title_sw": "Tovuti mpya", "title_en": "A new website", "body_en": "Look around."}
+    )
+    assert made.status_code == 201, made.content
+    assert {n["locale"] for n in made.json()} == {"sw", "en"}
+    assert a.post("notices", {"body_en": "No title"}).status_code == 400
+    _, analyst = admin_api("analyst")
+    assert analyst.post("notices", {"title_sw": "x"}).status_code == 403

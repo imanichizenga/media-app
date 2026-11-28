@@ -334,5 +334,14 @@
   "subscribedUntil": "Mwanachama hadi {when}",
   "subscriptionMine": "Kifurushi changu",
   "subscriptionNone": "Bado si mwanachama",
-  "subscriptionJoin": "Angalia vifurushi"
+  "subscriptionJoin": "Angalia vifurushi",
+  "notices": "Arifa",
+  "noticesOpen": "Fungua arifa",
+  "noticesNew": "Arifa mpya",
+  "noticesEmpty": "Hakuna jipya kwa sasa. Habari za dharura na mpya zitaonekana hapa.",
+  "noticeStory": "Habari mpya",
+  "noticeNewsroom": "Kutoka kwetu",
+  "noticesAlerts": "Arifa kwenye kifaa hiki",
+  "noticesAlertsHint": "Pokea habari za dharura hata ukiwa nje ya tovuti.",
+  "drawerOpenFull": "Fungua ukurasa kamili"
 }

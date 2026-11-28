@@ -1712,6 +1712,45 @@
                 }
             }
         },
+        "/api/v1/notices": {
+            "get": {
+                "operationId": "notices",
+                "description": "What the bell lists: breaking news, live coverage, new stories and the newsroom's own notices, of the\nlast week. The same for everyone; which of them a reader has seen is kept on their device.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "locale",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "en",
+                                "sw"
+                            ]
+                        }
+                    }
+                ],
+                "tags": [
+                    "notices"
+                ],
+                "security": [
+                    {
+                        "readerBearer": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NoticeList"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/v1/push/key": {
             "get": {
                 "operationId": "push_key",
@@ -3307,6 +3346,68 @@
                 },
                 "required": [
                     "body"
+                ]
+            },
+            "Notice": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/NoticeKindEnum"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "body": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "A path on this site, or empty"
+                    },
+                    "image": {
+                        "type": "string"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "body",
+                    "created_at",
+                    "id",
+                    "image",
+                    "kind",
+                    "title",
+                    "url"
+                ]
+            },
+            "NoticeKindEnum": {
+                "enum": [
+                    "live",
+                    "breaking",
+                    "story",
+                    "notice"
+                ],
+                "type": "string",
+                "description": "* `live` - live\n* `breaking` - breaking\n* `story` - story\n* `notice` - notice"
+            },
+            "NoticeList": {
+                "type": "object",
+                "properties": {
+                    "results": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Notice"
+                        }
+                    }
+                },
+                "required": [
+                    "results"
                 ]
             },
             "Offer": {

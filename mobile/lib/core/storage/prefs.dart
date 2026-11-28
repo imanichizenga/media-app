@@ -11,17 +11,19 @@ enum SchemeChoice { system, light, dark }
 class Settings {
   const Settings({
     this.onboarded = false,
-    this.locale = 'sw',
+    this.locale = 'en',
     this.scheme = SchemeChoice.system,
     this.textScale = 1,
     this.dataSaver = false,
     this.topics = const {},
     this.dismissedVersion = '',
+    this.noticesSeen = '',
   });
 
   factory Settings.read(Map<String, String> raw) => Settings(
     onboarded: raw['onboarded'] == '1',
-    locale: raw['locale'] == 'en' ? 'en' : 'sw',
+    // English unless the reader chose Swahili.
+    locale: raw['locale'] == 'sw' ? 'sw' : 'en',
     scheme: SchemeChoice.values.asNameMap()[raw['scheme']] ?? SchemeChoice.system,
     textScale: (double.tryParse(raw['textScale'] ?? '') ?? 1).clamp(0.85, 1.6),
     dataSaver: raw['dataSaver'] == '1',
@@ -30,6 +32,7 @@ class Settings {
       _ => const {},
     },
     dismissedVersion: raw['dismissedVersion'] ?? '',
+    noticesSeen: raw['noticesSeen'] ?? '',
   );
 
   final bool onboarded;
@@ -44,6 +47,9 @@ class Settings {
   final Set<String> topics;
   final String dismissedVersion;
 
+  /// The newest notice the reader has seen under the bell (its time): newer ones light the dot.
+  final String noticesSeen;
+
   Map<String, String> write() => {
     'onboarded': onboarded ? '1' : '0',
     'locale': locale,
@@ -52,6 +58,7 @@ class Settings {
     'dataSaver': dataSaver ? '1' : '0',
     'topics': jsonEncode([...topics]),
     'dismissedVersion': dismissedVersion,
+    'noticesSeen': noticesSeen,
   };
 
   Settings copyWith({
@@ -62,6 +69,7 @@ class Settings {
     bool? dataSaver,
     Set<String>? topics,
     String? dismissedVersion,
+    String? noticesSeen,
   }) => Settings(
     onboarded: onboarded ?? this.onboarded,
     locale: locale ?? this.locale,
@@ -70,6 +78,7 @@ class Settings {
     dataSaver: dataSaver ?? this.dataSaver,
     topics: topics ?? this.topics,
     dismissedVersion: dismissedVersion ?? this.dismissedVersion,
+    noticesSeen: noticesSeen ?? this.noticesSeen,
   );
 }
 

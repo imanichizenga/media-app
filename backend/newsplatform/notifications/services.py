@@ -164,7 +164,7 @@ def _announce(rows: list[Notice]) -> None:
     transaction.on_commit(lambda: [notice_pushed.delay(i) for i in ids], robust=True)
 
 
-def from_post(post_id: str, kind: str, actor: Any = None) -> list[Notice]:
+def from_post(post_id: str, kind: str, actor: Any = None, *, push: bool = True) -> list[Notice]:
     """A published story in the bell, in each language it has."""
     from newsplatform.content.models import Publication
 
@@ -183,18 +183,9 @@ def from_post(post_id: str, kind: str, actor: Any = None) -> list[Notice]:
                 created_by=actor,
             )
         )
-    _announce(rows)
+    if push:
+        _announce(rows)
     return rows
-
-
-def first_published(post: Any) -> None:
-    """Live coverage and breaking news go in the bell by themselves, once."""
-    from django.utils import timezone
-
-    if post.is_live if hasattr(post, "is_live") else False:
-        from_post(str(post.pk), NoticeKind.LIVE)
-    elif post.breaking_until and post.breaking_until > timezone.now():
-        from_post(str(post.pk), NoticeKind.BREAKING)
 
 
 def send_notice(actor: Any, data: dict[str, Any]) -> list[Notice]:

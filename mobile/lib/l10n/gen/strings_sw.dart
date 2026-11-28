@@ -1138,4 +1138,31 @@ class StringsSw extends Strings {
 
   @override
   String get subscriptionJoin => 'Angalia vifurushi';
+
+  @override
+  String get notices => 'Arifa';
+
+  @override
+  String get noticesOpen => 'Fungua arifa';
+
+  @override
+  String get noticesNew => 'Arifa mpya';
+
+  @override
+  String get noticesEmpty => 'Hakuna jipya kwa sasa. Habari za dharura na mpya zitaonekana hapa.';
+
+  @override
+  String get noticeStory => 'Habari mpya';
+
+  @override
+  String get noticeNewsroom => 'Kutoka kwetu';
+
+  @override
+  String get noticesAlerts => 'Arifa kwenye kifaa hiki';
+
+  @override
+  String get noticesAlertsHint => 'Pokea habari za dharura hata ukiwa nje ya tovuti.';
+
+  @override
+  String get drawerOpenFull => 'Fungua ukurasa kamili';
 }

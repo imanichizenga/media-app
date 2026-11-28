@@ -60,6 +60,7 @@ urlpatterns = [
     path(API + "me/<slug:what>", engage.MyListView.as_view()),
     path(API + "push/key", push.PushKeyView.as_view()),
     path(API + "push/subscriptions", push.PushSubscriptionsView.as_view()),
+    path(API + "notices", push.NoticesView.as_view()),
     path(API + "subscriptions/plans", paid.OfferView.as_view()),
     path(API + "subscriptions/mine", paid.MineView.as_view()),
     path(API + "subscriptions/checkout", paid.CheckoutView.as_view()),

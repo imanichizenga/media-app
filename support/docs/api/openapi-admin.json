@@ -2074,6 +2074,98 @@
                 }
             }
         },
+        "/api/v1/notices": {
+            "get": {
+                "operationId": "notices_list",
+                "tags": [
+                    "notices"
+                ],
+                "security": [
+                    {
+                        "staffSession": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/NoticeAdmin"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "notices_send",
+                "tags": [
+                    "notices"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/NoticeSendRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "staffSession": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/NoticeAdmin"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/notices/{notice_id}": {
+            "delete": {
+                "operationId": "notices_remove",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "notice_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "notices"
+                ],
+                "security": [
+                    {
+                        "staffSession": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/v1/pages": {
             "get": {
                 "operationId": "pages_list",
@@ -6282,6 +6374,84 @@
                         "type": "string",
                         "default": "",
                         "maxLength": 500
+                    }
+                }
+            },
+            "NoticeAdmin": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/NoticeAdminKindEnum"
+                    },
+                    "locale": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "body": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "created_by": {
+                        "type": "string",
+                        "description": "Who sent it; empty when it came with a story"
+                    }
+                },
+                "required": [
+                    "body",
+                    "created_at",
+                    "created_by",
+                    "id",
+                    "kind",
+                    "locale",
+                    "title",
+                    "url"
+                ]
+            },
+            "NoticeAdminKindEnum": {
+                "enum": [
+                    "live",
+                    "breaking",
+                    "story",
+                    "notice"
+                ],
+                "type": "string",
+                "description": "* `live` - Live\n* `breaking` - Breaking\n* `story` - Story\n* `notice` - Notice"
+            },
+            "NoticeSendRequest": {
+                "type": "object",
+                "properties": {
+                    "url": {
+                        "type": "string",
+                        "description": "A story's address on the site",
+                        "maxLength": 300
+                    },
+                    "title_sw": {
+                        "type": "string",
+                        "maxLength": 140
+                    },
+                    "title_en": {
+                        "type": "string",
+                        "maxLength": 140
+                    },
+                    "body_sw": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "body_en": {
+                        "type": "string",
+                        "maxLength": 300
                     }
                 }
             },

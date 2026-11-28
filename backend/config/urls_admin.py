@@ -8,6 +8,7 @@ from newsplatform.content import api as content
 from newsplatform.integrations import api as integrations
 from newsplatform.media import api as media
 from newsplatform.media import dev
+from newsplatform.notifications import admin_api as notices
 from newsplatform.pages import api as pages
 from newsplatform.rbac import api as rbac
 from newsplatform.realtime import api as realtime
@@ -117,6 +118,8 @@ urlpatterns = [
     path(API + "pages/<slug:key>", pages.PageView.as_view()),
     path(API + "pages/<slug:key>/publish", pages.PagePublishView.as_view()),
     path(API + "pages/<slug:key>/revisions/<int:number>", pages.PageRevisionView.as_view()),
+    path(API + "notices", notices.NoticeListView.as_view()),
+    path(API + "notices/<uuid:notice_id>", notices.NoticeView.as_view()),
     path(API + "subscriptions/plans", paid.PlanListView.as_view()),
     path(API + "subscriptions/plans/<uuid:plan_id>", paid.PlanView.as_view()),
     path(API + "subscriptions/payments", paid.PaymentListView.as_view()),

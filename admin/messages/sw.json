@@ -34,7 +34,8 @@
     "author": "Ukurasa wangu wa mwandishi",
     "appearance": "Mwonekano",
     "pages": "Kurasa",
-    "subscriptions": "Usajili"
+    "subscriptions": "Usajili",
+    "notices": "Arifa"
   },
   "errors": {
     "unavailable": "Hitilafu imetokea. Tafadhali jaribu tena.",
@@ -1191,5 +1192,26 @@
     "tone_violet": "Zambarau",
     "tone_night": "Usiku",
     "preview": "Wasomaji wanavyokiona"
+  },
+  "notices": {
+    "title": "Arifa",
+    "lead": "Wasomaji wanachokiona chini ya kengele. Habari za dharura, mubashara na habari mpya zinaingia zenyewe; hapa unawaambia jambo lako, au unawaelekeza kwenye habari.",
+    "send": "Tuma arifa",
+    "url": "Anwani ya habari (hiari)",
+    "urlHelp": "Bandika kiungo cha habari kwenye tovuti. Acha vichwa wazi kutumia kichwa cha habari yenyewe.",
+    "titleSw": "Kichwa (Kiswahili)",
+    "titleEn": "Kichwa (Kiingereza)",
+    "bodySw": "Maandishi (Kiswahili)",
+    "bodyEn": "Maandishi (Kiingereza)",
+    "submit": "Tuma",
+    "sent": "Imetumwa. Wasomaji wanaiona chini ya kengele, na vifaa vilivyoruhusu arifa vinaipata sasa.",
+    "recent": "Zilizotumwa karibuni",
+    "none": "Bado hakuna kilichotumwa.",
+    "remove": "Ondoa",
+    "by": "na {name}",
+    "kind_live": "Mubashara",
+    "kind_breaking": "Dharura",
+    "kind_story": "Habari mpya",
+    "kind_notice": "Kutoka kwetu"
   }
 }

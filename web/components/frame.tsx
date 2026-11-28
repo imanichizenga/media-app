@@ -20,7 +20,8 @@ import { at, bare, type Locale } from "@/lib/locale";
 import { cards, isBreaking } from "@/lib/view";
 import { AuthSheet, ReadersSheet } from "./account";
 import { Breaking } from "./breaking";
-import { NotifyButton, OpenInApp } from "./client";
+import { OpenInApp } from "./client";
+import { BellButton, BellDrawer, PageDrawer } from "./drawer";
 
 /** What is breaking now, from Home's answer (kept a minute); a failure there costs a page nothing. */
 async function breakingNow(locale: Locale, now: number): Promise<CardData[]> {
@@ -355,7 +356,7 @@ export async function Frame({
               </a>
               {/* The language and light or dark are the reader's settings (You); the bell is here. */}
               {/* Desk order: search, saved, bell, then the reader's own profile last. */}
-              <NotifyButton t={t} />
+              <BellButton t={t} className={ICON} />
               <a
                 href={at(locale, "/profile")}
                 aria-label={t("navYou")}
@@ -379,6 +380,8 @@ export async function Frame({
       </main>
       <AuthSheet t={t} methods={ways} brand={site.identity.brand_name} />
       <ReadersSheet t={t} />
+      <BellDrawer t={t} locale={locale} />
+      <PageDrawer t={t} />
       <footer className="border-border border-t bg-surface max-lg:pb-20">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-8">
           <div className="flex items-center gap-3">

@@ -110,6 +110,7 @@ Class | Method | HTTP request | Description
 [*MeApi*](doc/MeApi.md) | [**meExport**](doc/MeApi.md#meexport) | **GET** /api/v1/me/export | 
 [*MeApi*](doc/MeApi.md) | [**meUpdate**](doc/MeApi.md#meupdate) | **PATCH** /api/v1/me | 
 [*MeApi*](doc/MeApi.md) | [**myList**](doc/MeApi.md#mylist) | **GET** /api/v1/me/{what} | 
+[*NoticesApi*](doc/NoticesApi.md) | [**notices**](doc/NoticesApi.md#notices) | **GET** /api/v1/notices | 
 [*PushApi*](doc/PushApi.md) | [**pushKey**](doc/PushApi.md#pushkey) | **GET** /api/v1/push/key | 
 [*PushApi*](doc/PushApi.md) | [**pushSubscribe**](doc/PushApi.md#pushsubscribe) | **POST** /api/v1/push/subscriptions | 
 [*PushApi*](doc/PushApi.md) | [**pushUnsubscribe**](doc/PushApi.md#pushunsubscribe) | **DELETE** /api/v1/push/subscriptions | 
@@ -163,6 +164,9 @@ Class | Method | HTTP request | Description
  - [MySubscription](doc/MySubscription.md)
  - [NavigationItem](doc/NavigationItem.md)
  - [NewCommentRequest](doc/NewCommentRequest.md)
+ - [Notice](doc/Notice.md)
+ - [NoticeKindEnum](doc/NoticeKindEnum.md)
+ - [NoticeList](doc/NoticeList.md)
  - [Offer](doc/Offer.md)
  - [OpenedRequest](doc/OpenedRequest.md)
  - [PageTranslation](doc/PageTranslation.md)

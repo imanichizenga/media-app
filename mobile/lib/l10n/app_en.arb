@@ -335,5 +335,14 @@
   "subscribedUntil": "Subscribed until {when}",
   "subscriptionMine": "My plan",
   "subscriptionNone": "Not subscribed yet",
-  "subscriptionJoin": "See plans"
+  "subscriptionJoin": "See plans",
+  "notices": "Notifications",
+  "noticesOpen": "Open notifications",
+  "noticesNew": "New notifications",
+  "noticesEmpty": "Nothing new yet. Breaking news and new stories will show here.",
+  "noticeStory": "New story",
+  "noticeNewsroom": "From the newsroom",
+  "noticesAlerts": "Alerts on this device",
+  "noticesAlertsHint": "Get breaking news even when you are not on the site.",
+  "drawerOpenFull": "Open the full page"
 }

@@ -786,6 +786,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/notices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["notices_list"];
+        put?: never;
+        post: operations["notices_send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notices/{notice_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["notices_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/pages": {
         parameters: {
             query?: never;
@@ -2016,6 +2048,35 @@ export interface components {
         NoteRequest: {
             /** @default  */
             note: string;
+        };
+        NoticeAdmin: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["NoticeAdminKindEnum"];
+            locale: string;
+            title: string;
+            body: string;
+            url: string;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Who sent it; empty when it came with a story */
+            created_by: string;
+        };
+        /**
+         * @description * `live` - Live
+         *     * `breaking` - Breaking
+         *     * `story` - Story
+         *     * `notice` - Notice
+         * @enum {string}
+         */
+        NoticeAdminKindEnum: "live" | "breaking" | "story" | "notice";
+        NoticeSendRequest: {
+            /** @description A story's address on the site */
+            url?: string;
+            title_sw?: string;
+            title_en?: string;
+            body_sw?: string;
+            body_en?: string;
         };
         NullEnum: null;
         /** @description Absent or null inherits. */
@@ -4145,6 +4206,68 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["YouTubeVideo"];
                 };
+            };
+        };
+    };
+    notices_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoticeAdmin"][];
+                };
+            };
+        };
+    };
+    notices_send: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["NoticeSendRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoticeAdmin"][];
+                };
+            };
+        };
+    };
+    notices_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                notice_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

@@ -424,5 +424,20 @@
   "subscribedUntil": ["Mwanachama hadi {when}", "Subscribed until {when}"],
   "subscriptionMine": ["Kifurushi changu", "My plan"],
   "subscriptionNone": ["Bado si mwanachama", "Not subscribed yet"],
-  "subscriptionJoin": ["Angalia vifurushi", "See plans"]
+  "subscriptionJoin": ["Angalia vifurushi", "See plans"],
+  "notices": ["Arifa", "Notifications"],
+  "noticesOpen": ["Fungua arifa", "Open notifications"],
+  "noticesNew": ["Arifa mpya", "New notifications"],
+  "noticesEmpty": [
+    "Hakuna jipya kwa sasa. Habari za dharura na mpya zitaonekana hapa.",
+    "Nothing new yet. Breaking news and new stories will show here."
+  ],
+  "noticeStory": ["Habari mpya", "New story"],
+  "noticeNewsroom": ["Kutoka kwetu", "From the newsroom"],
+  "noticesAlerts": ["Arifa kwenye kifaa hiki", "Alerts on this device"],
+  "noticesAlertsHint": [
+    "Pokea habari za dharura hata ukiwa nje ya tovuti.",
+    "Get breaking news even when you are not on the site."
+  ],
+  "drawerOpenFull": ["Fungua ukurasa kamili", "Open the full page"]
 }

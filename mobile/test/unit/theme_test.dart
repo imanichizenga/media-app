@@ -39,7 +39,7 @@ void main() {
     );
     expect(Settings.read(s.write()).write(), s.write());
     expect(Settings.read(const {'textScale': '99', 'scheme': 'x', 'locale': 'fr'}).textScale, 1.6);
-    expect(Settings.read(const {'locale': 'fr'}).locale, 'sw');
+    expect(Settings.read(const {'locale': 'fr'}).locale, 'en');
   });
   test('blurhash', () {
     final pixels = decodeBlurhash('LEHV6nWB2yk8pyo0adR*.7kCMdnj', 8, 8)!;

@@ -109,7 +109,7 @@ export default async function Page({ params }: Props) {
                   const Sign = SIGNS[p.key] ?? FileText;
                   return (
                     <li key={p.key}>
-                      <a href={p.path} className={ROW}>
+                      <a href={p.path} data-drawer-link className={ROW}>
                         <Sign size={20} className="text-text-secondary" />
                         <span className="min-w-0 flex-1 truncate">{p.title}</span>
                         <ChevronRight size={18} className="text-text-secondary" />
