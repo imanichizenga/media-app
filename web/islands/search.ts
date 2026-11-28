@@ -142,7 +142,7 @@ function busy(p: Parts, on: boolean) {
   if (on) body?.setAttribute("aria-busy", "true");
   else body?.removeAttribute("aria-busy");
 }
-async function run(p: Parts) {
+async function run(p: Parts, pressed = false) {
   clearTimeout(timer);
   const url = addressOf(p.form);
   if (url.pathname + url.search === location.pathname + location.search) return;
@@ -166,7 +166,9 @@ async function run(p: Parts) {
     tools.fresh();
     highlight();
   } catch {
-    // The network or the site failed: the reader can still press Search, which is an ordinary request.
+    // The network or the site failed. Pressed on purpose: the results come as an ordinary page instead; while
+    // typing, the next pause tries again.
+    if (pressed && mine === asking) location.assign(url);
   } finally {
     if (mine === asking) busy(p, false);
   }
@@ -269,6 +271,6 @@ export function searchAsOneTypes(given: Tools) {
     rememberSearch(p.input.value);
     // Searched on purpose: the keyboard goes, and the results have the screen.
     p.input.blur();
-    run(p);
+    run(p, true);
   });
 }
