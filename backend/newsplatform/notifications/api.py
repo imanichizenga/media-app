@@ -2,13 +2,13 @@
 
 from typing import Any
 
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers as S
 from rest_framework.request import Request
 from rest_framework.response import Response
 
 from newsplatform.accounts.reader_api import ReaderView, body, private, reader_or_none
-from newsplatform.common.locales import Locale
+from newsplatform.common.locales import DEFAULT, Locale
 from newsplatform.common.ratelimit import Limit
 from newsplatform.notifications import services
 
@@ -60,3 +60,37 @@ class PushSubscriptionsView(ReaderView):
     def delete(self, request: Request) -> Response:
         services.unsubscribe(str(body(request).get("endpoint", "")))
         return private(None, 204)
+
+
+class NoticeSerializer(S.Serializer[Any]):
+    id = S.UUIDField()
+    kind = S.ChoiceField(choices=["live", "breaking", "story", "notice"])
+    title = S.CharField()
+    body = S.CharField(allow_blank=True)
+    url = S.CharField(allow_blank=True, help_text="A path on this site, or empty")
+    image = S.CharField(allow_blank=True)
+    created_at = S.DateTimeField()
+
+
+class NoticeListSerializer(S.Serializer[Any]):
+    results = NoticeSerializer(many=True)
+
+
+class NoticesView(ReaderView):
+    """What the bell lists: breaking news, live coverage, new stories and the newsroom's own notices, of the
+    last week. The same for everyone; which of them a reader has seen is kept on their device."""
+
+    needs_reader = False
+
+    @extend_schema(
+        operation_id="notices",
+        parameters=[OpenApiParameter("locale", str, enum=list(Locale.values), required=False)],
+        responses=NoticeListSerializer,
+    )
+    def get(self, request: Request) -> Response:
+        locale = str(request.query_params.get("locale", DEFAULT))
+        locale = locale if locale in Locale.values else DEFAULT
+        return Response(
+            {"results": services.recent(locale)},
+            headers={"Cache-Control": "public, max-age=30, s-maxage=30"},
+        )

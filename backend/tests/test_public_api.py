@@ -129,8 +129,8 @@ def test_article_carries_everything_needed_to_render_it(editor, cat):
     assert body["assets"][used]["kind"] == "image"
     assert [b["slug"] for b in body["breadcrumbs"]] == ["habari"]
     assert body["engagement"]["comments"] == "open"
-    assert body["translations"] == [{"locale": "en", "path": "/en/siasa-en/kichwa-en"}]
-    assert body["authors"][0]["path"] == f"/author/{editor.author.slug}"
+    assert body["translations"] == [{"locale": "en", "path": "/siasa-en/kichwa-en"}]
+    assert body["authors"][0]["path"] == f"/sw/author/{editor.author.slug}"
 
 
 def test_related_links_point_only_at_public_pages(editor, cat):
@@ -142,7 +142,7 @@ def test_related_links_point_only_at_public_pages(editor, cat):
     texts = {"sw": {"headline": "Chanzo", "body": f.body("Aya.", *blocks)}}
     published(editor, cat, "Chanzo", texts=texts)
     assert get("articles/chanzo").json()["links"] == {
-        str(target.pk): {"path": "/habari/lengo", "headline": "Lengo"}
+        str(target.pk): {"path": "/sw/habari/lengo", "headline": "Lengo"}
     }
 
 

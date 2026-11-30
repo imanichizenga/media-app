@@ -15,7 +15,7 @@ test.describe("search (ADR-0049)", () => {
   test("results come as one types, the field keeps its focus, and nothing reloads", async ({ page }) => {
     const { word, headline } = await aWord();
     await page.setViewportSize(PHONE);
-    await ready(page, "/search");
+    await ready(page, "/sw/search");
     let documents = 0;
     page.on("request", (r) => r.isNavigationRequest() && documents++);
     const field = page.getByRole("combobox");
@@ -46,7 +46,7 @@ test.describe("search (ADR-0049)", () => {
 
   test("one letter is not a search; the words that came last win", async ({ page }) => {
     const { word } = await aWord();
-    await ready(page, "/search");
+    await ready(page, "/sw/search");
     const field = page.getByRole("combobox");
     await field.fill("a");
     await page.waitForTimeout(600);
@@ -66,15 +66,15 @@ test.describe("search (ADR-0049)", () => {
   });
 
   test("nothing found says so, and offers the sections", async ({ page }) => {
-    await ready(page, "/search?q=qqzzxxyy");
+    await ready(page, "/sw/search?q=qqzzxxyy");
     await expect(page.getByRole("heading", { name: "Hakuna habari zinazolingana" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Gundua" }).last()).toHaveAttribute("href", "/search");
+    await expect(page.getByRole("link", { name: "Gundua" }).last()).toHaveAttribute("href", "/sw/search");
   });
 
   test("the form and its filters work without script", async ({ browser }) => {
     const { word } = await aWord();
     const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
-    await page.goto("/search");
+    await page.goto("/sw/search");
     await page.getByRole("combobox").fill(word);
     await page.getByRole("button", { name: "Tafuta" }).click();
     await expect(page).toHaveURL(new RegExp(`q=${word}`));
@@ -87,7 +87,7 @@ test.describe("search (ADR-0049)", () => {
     page,
   }) => {
     const { word } = await aWord();
-    await ready(page, "/search");
+    await ready(page, "/sw/search");
     const field = page.getByRole("combobox");
     await field.fill(word);
     await field.press("Enter");

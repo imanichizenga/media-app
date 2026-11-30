@@ -30,13 +30,14 @@ test("the islands are under 6 KB gzipped; the player is fetched only when asked"
 });
 
 test("true statuses: 404 in the reader's language, 301 for a moved address", async ({ request }) => {
-  const missing = await request.get("/hakuna-ukurasa/huu");
+  const missing = await request.get("/sw/hakuna-ukurasa/huu");
   expect(missing.status()).toBe(404);
   expect(await missing.text()).toContain('lang="sw"');
-  const english = await request.get("/en/no-such/page");
+  const english = await request.get("/no-such/page");
   expect(english.status()).toBe(404);
   expect(await english.text()).toContain('lang="en"');
-  const moved = await request.get("/sw/siasa", { maxRedirects: 0 });
+  // English moved to the root (ADR-0053): an old /en address moves for good.
+  const moved = await request.get("/en/politics", { maxRedirects: 0 });
   expect(moved.status()).toBe(301);
-  expect(moved.headers().location).toMatch(/\/siasa$/);
+  expect(moved.headers().location).toMatch(/^\/politics$/);
 });

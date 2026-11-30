@@ -15,31 +15,8 @@ export const SchemeButton = ({ label }: { label: string }) => (
 );
 
 /** Notifications of new stories (islands/push.ts): its words are said in a toast as things happen. */
-export const NotifyButton = ({ t }: { t: T }) => {
-  const say = (k: string) => t(k as never);
-  return (
-    <button
-      type="button"
-      data-do="notify"
-      data-notify=""
-      aria-pressed="false"
-      aria-label={say("notifyTurnOn")}
-      title={say("notifyTurnOn")}
-      data-on={say("notifyTurnOn")}
-      data-off={say("notifyTurnOff")}
-      data-done={say("notifyOn")}
-      data-gone={say("notifyOff")}
-      data-blocked={say("notifyBlocked")}
-      data-unsupported={say("notifyUnsupported")}
-      className={`${ICON} notify`}
-    >
-      <Bell size={20} />
-    </button>
-  );
-};
-
-/** The same, as a row of You's settings, with a switch that shows whether it is on. */
-export const NotifyRow = ({ t }: { t: T }) => {
+/** Whether this browser hears of breaking news: a row (You, the bell's drawer), with a switch that shows whether it is on. */
+export const NotifyRow = ({ t, label }: { t: T; label?: string }) => {
   const say = (k: string) => t(k as never);
   return (
     <button
@@ -57,7 +34,7 @@ export const NotifyRow = ({ t }: { t: T }) => {
       className="notify tap flex min-h-13 w-full items-center gap-3 px-4 text-left hover:bg-surface-sunken"
     >
       <Bell size={20} className="text-text-secondary" />
-      <span className="flex-1">{say("notifications")}</span>
+      <span className="flex-1">{label ?? say("notifications")}</span>
       <span
         aria-hidden
         className="switch relative h-6 w-10 shrink-0 rounded-full bg-border-strong transition-colors"

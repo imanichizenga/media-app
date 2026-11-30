@@ -67,10 +67,13 @@ def test_public_surface_has_no_admin_routes():
     readers = {
         p
         for p in other
-        if p.startswith(
-            ("api/v1/auth/", "api/v1/me", "api/v1/engagement/", "api/v1/push/", "api/v1/subscriptions/")
+        if (
+            p.startswith(
+                ("api/v1/auth/", "api/v1/me", "api/v1/engagement/", "api/v1/push/", "api/v1/subscriptions/")
+            )
+            and p != "api/v1/subscriptions/webhook"
         )
-        and p != "api/v1/subscriptions/webhook"
+        or p == "api/v1/notices"
     }
     # Snippe's word about a payment (ADR-0052): believed only when signed with the account's webhook key.
     assert other - readers == {
@@ -104,6 +107,7 @@ def test_public_surface_has_no_admin_routes():
         "api/v1/engagement/follows/<slug:kind>/<uuid:target>",
         "api/v1/push/key",
         "api/v1/push/subscriptions",
+        "api/v1/notices",
         "api/v1/subscriptions/plans",
         "api/v1/subscriptions/mine",
         "api/v1/subscriptions/checkout",

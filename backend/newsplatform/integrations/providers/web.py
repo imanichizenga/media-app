@@ -40,7 +40,7 @@ def _invalidate(config: WebConfig, distribution: str, items: list[str]) -> str:
 def invalidate(config: WebConfig, tags: list[str], pages: list[str]) -> None:
     """CloudFront purges by path. Lists change with every publication, so they go as prefixes."""
     if config.web_distribution_id and pages:
-        _invalidate(config, config.web_distribution_id, sorted({*pages, "/", "/en"}))
+        _invalidate(config, config.web_distribution_id, sorted({*pages, "/", "/sw"}))
     if config.api_distribution_id:
         _invalidate(config, config.api_distribution_id, ["/api/v1/content/*"])
 

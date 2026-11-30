@@ -7,22 +7,27 @@ BATCH = 500
 
 @shared_task
 def new_story(post_id: str) -> int:
-    """Queued once, when a story is first published: each language's subscribers hear of it in theirs."""
+    """Queued once, when a story is first published. It goes in the bell, in each language it has, breaking
+    news and live coverage marked as such. Devices that asked hear of breaking news and live coverage always,
+    and of every other story when the newsroom says so (Settings → Engagement)."""
+    from newsplatform.content.models import Post
+    from newsplatform.content.publishing import is_live
     from newsplatform.notifications import services
-    from newsplatform.notifications.models import Notice, PushSubscription
+    from newsplatform.notifications.models import Notice, NoticeKind
 
-    if not services.enabled() or Notice.objects.filter(post_id=post_id).exists():
+    post = Post.objects.filter(pk=post_id).first()
+    if post is None or Notice.objects.filter(post_id=post_id).exists():
         return 0
-    queued = 0
-    for locale in ("sw", "en"):
-        payload = services.message(post_id, locale)
-        if payload is None:
-            continue
-        ids = [str(i) for i in PushSubscription.objects.filter(locale=locale).values_list("pk", flat=True)]
-        for start in range(0, len(ids), BATCH):
-            send_batch.delay(ids[start : start + BATCH], payload)
-            queued += len(ids[start : start + BATCH])
-    return queued
+    from django.utils import timezone
+
+    if is_live(post):
+        kind = NoticeKind.LIVE
+    elif post.breaking_until and post.breaking_until > timezone.now():
+        kind = NoticeKind.BREAKING
+    else:
+        kind = NoticeKind.STORY
+    loud = kind != NoticeKind.STORY or services.enabled()
+    return len(services.from_post(post_id, kind, push=loud))
 
 
 @shared_task(max_retries=0)

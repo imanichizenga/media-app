@@ -3,7 +3,11 @@
 import re
 import unicodedata
 
-from newsplatform.common.locales import DEFAULT
+from newsplatform.common.locales import Locale
+
+# English at the root of the site, Swahili under /sw (ADR-0053). Until 2026-11 it was the other way round;
+# the old addresses redirect (seo.services.resolve).
+ROOT = Locale.EN
 
 # First segments the website uses itself, in either language.
 RESERVED = frozenset(
@@ -57,7 +61,7 @@ RESERVED = frozenset(
 
 
 def prefix(locale: str) -> str:
-    return "" if locale == DEFAULT else f"/{locale}"
+    return "" if locale == ROOT else f"/{locale}"
 
 
 def category_path(locale: str, slug: str) -> str:

@@ -34,7 +34,8 @@
     "author": "My author page",
     "appearance": "Appearance",
     "pages": "Pages",
-    "subscriptions": "Subscriptions"
+    "subscriptions": "Subscriptions",
+    "notices": "Notifications"
   },
   "errors": {
     "unavailable": "Something went wrong. Please try again.",
@@ -1191,5 +1192,26 @@
     "tone_violet": "Violet",
     "tone_night": "Night",
     "preview": "How readers see it"
+  },
+  "notices": {
+    "title": "Notifications",
+    "lead": "What readers see under the bell. Breaking news, live coverage and new stories arrive by themselves; here you tell readers something of your own, or point them at a story.",
+    "send": "Send a notification",
+    "url": "A story's address (optional)",
+    "urlHelp": "Paste a link to a story on the site. Leave the titles empty to use the story's own headline.",
+    "titleSw": "Title (Swahili)",
+    "titleEn": "Title (English)",
+    "bodySw": "Text (Swahili)",
+    "bodyEn": "Text (English)",
+    "submit": "Send",
+    "sent": "Sent. Readers see it under the bell, and devices that allowed alerts get it now.",
+    "recent": "Recently sent",
+    "none": "Nothing sent yet.",
+    "remove": "Remove",
+    "by": "by {name}",
+    "kind_live": "Live",
+    "kind_breaking": "Breaking",
+    "kind_story": "New story",
+    "kind_notice": "From the newsroom"
   }
 }

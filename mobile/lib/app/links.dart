@@ -77,9 +77,10 @@ const _outside = {
 
 Place parsePlace(String path) {
   var parts = Uri.tryParse(path)?.pathSegments.where((p) => p.isNotEmpty).toList() ?? const [];
-  var locale = 'sw';
-  if (parts.isNotEmpty && parts.first == 'en') {
-    locale = 'en';
+  // English at the root, Swahili under /sw (ADR-0053); /en is how English addresses began before.
+  var locale = 'en';
+  if (parts.isNotEmpty && (parts.first == 'sw' || parts.first == 'en')) {
+    locale = parts.first;
     parts = parts.sublist(1);
   }
   if (parts.isEmpty) return const TabPlace('/');

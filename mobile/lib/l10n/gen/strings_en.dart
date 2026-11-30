@@ -1127,4 +1127,31 @@ class StringsEn extends Strings {
 
   @override
   String get subscriptionJoin => 'See plans';
+
+  @override
+  String get notices => 'Notifications';
+
+  @override
+  String get noticesOpen => 'Open notifications';
+
+  @override
+  String get noticesNew => 'New notifications';
+
+  @override
+  String get noticesEmpty => 'Nothing new yet. Breaking news and new stories will show here.';
+
+  @override
+  String get noticeStory => 'New story';
+
+  @override
+  String get noticeNewsroom => 'From the newsroom';
+
+  @override
+  String get noticesAlerts => 'Alerts on this device';
+
+  @override
+  String get noticesAlertsHint => 'Get breaking news even when you are not on the site.';
+
+  @override
+  String get drawerOpenFull => 'Open the full page';
 }

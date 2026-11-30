@@ -4,7 +4,7 @@ import { api, DESK, expect, PHONE, places, ready, SMALL, test } from "./helpers"
 test.describe("guest browsing", () => {
   test("from Home to a story, to its section, and back to the same place", async ({ page }) => {
     await page.setViewportSize(PHONE);
-    await ready(page, "/");
+    await ready(page, "/sw");
     let documents = 0;
     page.on("request", (r) => r.isNavigationRequest() && documents++);
     await page.evaluate(() => scrollTo(0, 400));
@@ -43,7 +43,7 @@ test.describe("guest browsing", () => {
     await page.locator('header a[hreflang="en"]').click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator("article h1")).toBeVisible();
-    await expect(page).toHaveURL(/\/en\//);
+    await expect(page).not.toHaveURL(/\/sw(\/|$)/);
   });
 
   test("saved on this device, and forgotten again", async ({ page }) => {
@@ -54,7 +54,7 @@ test.describe("guest browsing", () => {
     const headline = await page.locator("article h1").innerText();
     await page.locator('[data-bar] [data-do="save"]').click();
     await expect(page.locator('[data-bar] [data-do="save"]')).toHaveAttribute("aria-pressed", "true");
-    await page.goto("/saved");
+    await page.goto("/sw/saved");
     await expect(page.locator("[data-saved] li")).toContainText(headline);
     await page.locator('[data-do="unsave"]').click();
     await expect(page.locator("[data-empty]")).toBeVisible();
@@ -72,7 +72,7 @@ test.describe("guest browsing", () => {
   });
 
   test("text size and scheme are kept, and nothing flashes", async ({ page }) => {
-    await ready(page, "/profile");
+    await ready(page, "/sw/profile");
     await page.locator('[data-schemes] input[value="dark"]').check({ force: true });
     await page.locator("[data-text-range]").fill("2");
     // Before anything is drawn on the next page, the choice is already on it.
@@ -87,7 +87,7 @@ test.describe("guest browsing", () => {
         o.disconnect();
       }).observe(document, { childList: true, subtree: true });
     });
-    await page.goto("/");
+    await page.goto("/sw");
     const [theme, text, bg] =
       (await page.evaluate(() => (window as unknown as Record<string, string[]>).first)) ?? [];
     expect([theme, text]).toEqual(["dark", "2"]);
@@ -99,7 +99,7 @@ test.describe("guest browsing", () => {
 
   test("shorts: one plays, the next when it is reached", async ({ page }) => {
     await page.setViewportSize(PHONE);
-    await page.goto("/shorts");
+    await page.goto("/sw/shorts");
     const playing = () => page.evaluate(() => [...document.querySelectorAll("video")].map((v) => !v.paused));
     await expect.poll(async () => (await playing())[0], { timeout: 20_000 }).toBe(true);
     await page.locator("[data-shorts]").evaluate((el) => el.scrollTo(0, el.clientHeight));
@@ -125,7 +125,7 @@ test.describe("guest browsing", () => {
   });
 
   test("offline: said, with the way to what was saved", async ({ page, context }) => {
-    await ready(page, "/");
+    await ready(page, "/sw");
     await context.setOffline(true);
     await expect(page.locator("[data-offline]")).toBeVisible();
     await context.setOffline(false);
@@ -134,7 +134,7 @@ test.describe("guest browsing", () => {
 });
 
 test.describe("space is for news", () => {
-  for (const path of ["/", "/en"])
+  for (const path of ["/sw", "/"])
     for (const size of [SMALL, PHONE])
       test(`the lead's whole headline and meta line stand above the bar: ${path} at ${size.width}`, async ({
         page,
@@ -247,7 +247,7 @@ test.describe("space is for news", () => {
 
   test("a desk uses its width", async ({ page }) => {
     await page.setViewportSize(DESK);
-    await page.goto("/");
+    await page.goto("/sw");
     const right = await page
       .locator("main h2, main h3")
       .evaluateAll((l) => Math.max(...l.map((e) => e.getBoundingClientRect().right)));
@@ -269,7 +269,7 @@ test.describe("space is for news", () => {
       expect(await page.locator("[data-card] .rounded-full svg").count(), path).toBe(0);
       expect(await page.locator("[data-card] .size-16").count(), path).toBe(0);
     }
-    await page.goto("/video");
+    await page.goto("/sw/video");
     // One badge per width (the phone's in the top corner, the desk's at the foot): exactly one is shown.
     await expect(
       page
@@ -284,7 +284,7 @@ test.describe("space is for news", () => {
     page,
   }) => {
     const { article, category } = await places("sw");
-    await ready(page, "/");
+    await ready(page, "/sw");
     // A mark on this window: a full reload would wipe it.
     await page.evaluate(() => {
       (window as unknown as { kept: number }).kept = 1;
@@ -336,7 +336,7 @@ test.describe("space is for news", () => {
 
   test("a row of sections that goes on says so, and its chevron goes on", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 640 });
-    await page.goto("/");
+    await page.goto("/sw");
     const row = page.locator("[data-tabs]");
     await expect(row).toHaveAttribute("data-after", "");
     await expect(row.getByRole("button", { name: "Sehemu za awali" })).toBeHidden();
@@ -352,7 +352,7 @@ test.describe("space is for news", () => {
     await expect(row.getByRole("button", { name: "Sehemu za awali" })).toBeVisible();
     // A desk that has room for every section shows no chevron, and every tab is reachable.
     await page.setViewportSize(DESK);
-    await page.goto("/");
+    await page.goto("/sw");
     const fits = await row.locator("ul").evaluate((u) => u.scrollWidth <= u.clientWidth + 1);
     if (fits) await expect(row.locator("[data-tabs-go]:visible")).toHaveCount(0);
     expect(
@@ -365,7 +365,7 @@ test.describe("space is for news", () => {
 
   test("the live rail: two lines under each ring, within 96 (R3)", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 640 });
-    await page.goto("/");
+    await page.goto("/sw");
     const rail = page.locator("section:has(.rail-title)").first();
     if (!(await rail.count())) test.skip(true, "nothing live");
     expect((await rail.boundingBox())?.height ?? 0).toBeLessThanOrEqual(96);
@@ -410,7 +410,7 @@ test.describe("accessible", () => {
       await page.goto(path);
       expect(await page.locator("h1").count(), name).toBe(1);
     }
-    await page.goto("/");
+    await page.goto("/sw");
     await page.keyboard.press("Tab");
     await expect(page.locator(":focus")).toHaveAttribute("href", "#main");
   });

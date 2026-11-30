@@ -4,4 +4,4 @@ output-localization-file: strings.dart
 output-class: Strings
 output-dir: lib/l10n/gen
 nullable-getter: false
-preferred-supported-locales: [sw, en]
+preferred-supported-locales: [en, sw]

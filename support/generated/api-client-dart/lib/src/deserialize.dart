@@ -34,6 +34,8 @@ import 'package:news_api_client/src/model/model_export.dart';
 import 'package:news_api_client/src/model/my_subscription.dart';
 import 'package:news_api_client/src/model/navigation_item.dart';
 import 'package:news_api_client/src/model/new_comment_request.dart';
+import 'package:news_api_client/src/model/notice.dart';
+import 'package:news_api_client/src/model/notice_list.dart';
 import 'package:news_api_client/src/model/offer.dart';
 import 'package:news_api_client/src/model/opened_request.dart';
 import 'package:news_api_client/src/model/page_translation.dart';
@@ -200,6 +202,11 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'NewCommentRequest':
       return NewCommentRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'Notice':
+      return Notice.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'NoticeKindEnum':
+    case 'NoticeList':
+      return NoticeList.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'Offer':
       return Offer.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'OpenedRequest':

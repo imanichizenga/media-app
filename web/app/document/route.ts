@@ -40,7 +40,7 @@ export async function GET(request: Request) {
   try {
     res = await render(path);
     // The framework's own 404 is drawn in the browser; ours is drawn here.
-    if (res.status === 404) res = await render(/^\/en(\/|$)/.test(path) ? "/en/missing" : "/missing");
+    if (res.status === 404) res = await render(/^\/sw(\/|$)/.test(path) ? "/sw/missing" : "/missing");
   } catch {
     return fail();
   }

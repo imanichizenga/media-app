@@ -52,9 +52,9 @@ def test_from_first_word_to_published_page(desk, cat):
     saved = api.put(f"posts/{post['id']}", {"version": post["version"], "data": data}).json()
     assert (saved["version"], saved["problems"]) == (2, [])
     preview = api.get(f"posts/{post['id']}/preview?locale=sw").json()["article"]
-    assert (preview["headline"], preview["path"]) == ("Kichwa", "/habari/kichwa")
+    assert (preview["headline"], preview["path"]) == ("Kichwa", "/sw/habari/kichwa")
     live = api.post(f"posts/{post['id']}/transition", {"key": "publish", "version": 2}).json()
-    assert (live["status"], live["paths"]) == ("published", {"sw": "/habari/kichwa"})
+    assert (live["status"], live["paths"]) == ("published", {"sw": "/sw/habari/kichwa"})
     assert live["unpublished_changes"] is False
     data = {"texts": {"sw": {"headline": "Kichwa kipya"}}}
     again = api.put(f"posts/{post['id']}", {"version": live["version"], "data": data}).json()
@@ -385,14 +385,14 @@ def test_tags_stories_regions(desk):
 def test_redirects_by_hand(desk, cat):
     user, api = desk
     f.go(user, f.post(user, cat, "Kichwa"), "publish")
-    made = api.post("redirects", {"from_path": "/zamani", "to_path": "/habari/kichwa"})
+    made = api.post("redirects", {"from_path": "/zamani", "to_path": "/sw/habari/kichwa"})
     assert made.status_code == 201, made.content
-    assert resolve("/zamani") == "/habari/kichwa"
+    assert resolve("/zamani") == "/sw/habari/kichwa"
     for bad, code in [
         ({"from_path": "/a", "to_path": "https://evil.example"}, "invalid_path"),
         ({"from_path": "/a", "to_path": "//evil.example"}, "invalid_path"),
         ({"from_path": "/a", "to_path": "/\\evil.example"}, "invalid_path"),
-        ({"from_path": "/habari/kichwa", "to_path": "/a"}, "path_in_use"),
+        ({"from_path": "/sw/habari/kichwa", "to_path": "/a"}, "path_in_use"),
         ({"from_path": "/", "to_path": "/a"}, "path_in_use"),
         ({"from_path": "/a", "to_path": "/a"}, "redirect_loop"),
     ]:
@@ -400,7 +400,7 @@ def test_redirects_by_hand(desk, cat):
         assert res.json().get("code") == code, res.content
     # Pointing at an address that has itself moved keeps both.
     assert api.post("redirects", {"from_path": "/kale", "to_path": "/zamani"}).status_code == 201
-    assert resolve("/kale") == resolve("/zamani") == "/habari/kichwa"
+    assert resolve("/kale") == resolve("/zamani") == "/sw/habari/kichwa"
     row = Redirect.objects.get(from_path="/zamani")
     assert api.delete(f"redirects/{row.pk}").status_code == 204
     assert AuditEntry.objects.filter(action="redirect.deleted").count() == 1
@@ -441,3 +441,16 @@ def test_youtube_import_mirrors_the_thumbnail_once(admin_api, monkeypatch):
     assert first["thumbnail"]["id"] == again["thumbnail"]["id"]
     assert len(stored) == 1
     assert api.post("media/youtube", {"url": "https://vimeo.com/1"}).json()["code"] == "not_youtube"
+
+
+def test_addresses_from_before_english_moved_to_the_root_still_arrive(desk, cat):
+    """ADR-0053: English at the root, Swahili under /sw; old English and Swahili addresses redirect once."""
+    user, _ = desk
+    f.go(user, f.post(user, cat, "Kichwa"), "publish")
+    assert resolve("/en/habari-en/a-headline") == "/habari-en/a-headline"
+    assert resolve("/en") == "/"
+    assert resolve("/habari/kichwa") == "/sw/habari/kichwa"  # a Swahili story's old address
+    assert resolve("/habari") == "/sw/habari"  # its section
+    assert resolve("/tag/uchumi") == "/sw/tag/uchumi"
+    assert resolve("/hakuna-kitu-hapa") is None
+    assert resolve("/sw/habari/kichwa") is None  # already where it lives

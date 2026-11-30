@@ -15,6 +15,7 @@ import '../../ui/tokens/theme.dart';
 import '../content/feed_slivers.dart';
 import '../content/feeds.dart';
 import '../content/list_screen.dart';
+import '../notices/notices.dart';
 import 'front.dart';
 import 'home_tabs.dart';
 
@@ -124,6 +125,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with TickerProviderStat
               ),
             ),
             TabHeader(
+              // What is new: breaking news, live coverage, the newsroom's notices.
+              trailing: const BellButton(),
               tabs: _tabs,
               labels: [
                 for (final tab in _list) tab.name ?? (tab.feed == null ? s.forYou : s.latest),

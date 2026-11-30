@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:news_api_client/news_api_client.dart' hide Card;
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/window.dart';
 import '../../core/config/app_config.dart';
@@ -21,6 +20,7 @@ import '../account/account_card.dart';
 import '../article/text_size.dart';
 import '../content/feeds.dart';
 import '../explore/explore_screen.dart' show categoryIcons;
+import '../notices/notices.dart';
 
 /// The reader's account (or an invitation to one), and how the app behaves for them.
 class YouScreen extends ConsumerStatefulWidget {
@@ -37,18 +37,19 @@ class _YouScreenState extends ConsumerState<YouScreen> with GoesToTop {
     final c = context.colors;
     final settings = ref.watch(settingsControllerProvider);
     final change = ref.read(settingsControllerProvider.notifier).change;
-    final links = ref.watch(appConfigControllerProvider).value?.links;
     final nav = ref.watch(navigationProvider).value?.value ?? const <NavigationItem>[];
     final brand = ref.watch(brandProvider);
     final info = ref.watch(packageInfoProvider);
-    final pages = [
-      (NewsIcons.info, s.linkAbout, links?.about ?? ''),
-      (NewsIcons.penLine, s.linkEditorial, links?.editorial ?? ''),
-      (NewsIcons.fileText, s.linkCorrections, links?.corrections ?? ''),
-      (NewsIcons.mail, s.linkContact, links?.contact ?? ''),
-      (NewsIcons.shield, s.linkPrivacy, links?.privacy ?? ''),
-      (NewsIcons.scale, s.linkTerms, links?.terms ?? ''),
-    ].where((p) => p.$3.isNotEmpty).toList();
+    // The publisher's own pages, read in a sheet over this one (ADR-0045), as on the website.
+    const signs = {
+      'about': NewsIcons.info,
+      'editorial-policy': NewsIcons.penLine,
+      'corrections': NewsIcons.fileText,
+      'contact': NewsIcons.mail,
+      'privacy': NewsIcons.shield,
+      'terms': NewsIcons.scale,
+    };
+    final pages = ref.watch(publisherPagesProvider).value ?? const <PublisherPage>[];
     const languages = [('sw', 'Kiswahili'), ('en', 'English')];
     final schemes = [
       (SchemeChoice.system, s.schemeSystem),
@@ -147,12 +148,11 @@ class _YouScreenState extends ConsumerState<YouScreen> with GoesToTop {
         SettingsGroup(
           title: s.aboutSection,
           rows: [
-            for (final (icon, name, url) in pages)
+            for (final page in pages)
               SettingsRow(
-                icon: icon,
-                title: name,
-                onTap: () =>
-                    unawaited(launchUrl(Uri.parse(url), mode: LaunchMode.inAppBrowserView)),
+                icon: signs[page.key] ?? NewsIcons.fileText,
+                title: page.title,
+                onTap: () => unawaited(showPublisherPage(context, page)),
               ),
           ],
         ),

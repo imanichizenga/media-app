@@ -8,7 +8,8 @@ type Got = { url: URL; html: Document };
 
 /**
  * Trusted Types (lib/csp.ts): the only HTML this island parses is a document of this site, fetched from this origin
- * with no credentials, and parsed inert (DOMParser runs no script). The policy says so, once, by name.
+ * (with its own cookies, as any visit to it has: a sign-in in front of the site, such as a private preview, needs them),
+ * and parsed inert (DOMParser runs no script). The policy says so, once, by name.
  */
 type Policy = { createHTML: (s: string) => string };
 const trusted: Policy = (
@@ -66,13 +67,15 @@ export function ask(url: URL): Promise<Got> {
   const key = keyOf(url);
   const kept = asked.get(key);
   if (kept && Date.now() - kept.at < LIFE) return kept.got;
-  const got = fetch(key, { headers: { accept: "text/html" }, credentials: "omit" }).then(async (res) => {
-    const type = res.headers.get("content-type") ?? "";
-    if (res.status >= 500 || !type.includes("text/html")) throw new Error(String(res.status));
-    const end = new URL(res.url);
-    end.hash = url.hash;
-    return { url: end, html: parse(await res.text()) };
-  });
+  const got = fetch(key, { headers: { accept: "text/html" }, credentials: "same-origin" }).then(
+    async (res) => {
+      const type = res.headers.get("content-type") ?? "";
+      if (res.status >= 500 || !type.includes("text/html")) throw new Error(String(res.status));
+      const end = new URL(res.url);
+      end.hash = url.hash;
+      return { url: end, html: parse(await res.text()) };
+    },
+  );
   asked.set(key, { at: Date.now(), got });
   got.catch(() => asked.delete(key));
   if (asked.size > 20) asked.delete(asked.keys().next().value as string);
@@ -216,7 +219,7 @@ export function begin(arrive: () => void, leave: () => void) {
   const idle = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500));
   addEventListener("load", () =>
     idle(() => {
-      skeletons = fetch(english() ? "/en/skeletons" : "/skeletons", { credentials: "omit" })
+      skeletons = fetch(english() ? "/skeletons" : "/sw/skeletons", { credentials: "same-origin" })
         .then(async (r) => (r.ok ? parse(await r.text()) : null))
         .catch(() => null);
     }),

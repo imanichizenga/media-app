@@ -1,3 +1,4 @@
+import * as drawers from "./drawers";
 import { again, ask, begin, go, inside, replace } from "./navigate";
 import { paint as paintBell, register, toggle as toggleBell } from "./push";
 import { keep, kept, remember, unkeep } from "./store";
@@ -396,12 +397,14 @@ function arrive() {
   subscribe();
   register();
   void paintBell();
+  drawers.arrive();
 }
 function leave() {
   for (const stop of stopShorts) stop();
   stopShorts = [];
 }
 function start() {
+  drawers.start({ ask });
   begin(arrive, leave);
   arrive();
   network();

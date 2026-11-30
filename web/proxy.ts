@@ -10,7 +10,8 @@ const DEV = process.env.NODE_ENV === "development";
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   // One address for one page: Swahili has no prefix.
-  if (pathname === "/sw" || pathname.startsWith("/sw/"))
+  // English has no prefix (ADR-0053): /en/… is an old address, for ever.
+  if (pathname === "/en" || pathname.startsWith("/en/"))
     return NextResponse.redirect(
       new URL((pathname.slice(3).replace(/^\/+/, "/") || "/") + search, env.site),
       { status: 301, headers: { "cache-control": PUBLIC } },
@@ -23,8 +24,8 @@ export function proxy(request: NextRequest) {
     headers.set("x-path", pathname + search);
     return NextResponse.rewrite(new URL("/document", request.url), { request: { headers } });
   }
-  const locale = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "sw";
-  const inner = locale === "en" ? pathname : `/sw${pathname === "/" ? "" : pathname}`;
+  const locale = pathname === "/sw" || pathname.startsWith("/sw/") ? "sw" : "en";
+  const inner = locale === "sw" ? pathname : `/en${pathname === "/" ? "" : pathname}`;
   const csp = policy({ media: process.env.MEDIA_ORIGIN, dev: DEV, local: true });
   headers.set("x-locale", locale);
   headers.set("content-security-policy", csp);

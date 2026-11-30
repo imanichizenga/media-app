@@ -293,7 +293,7 @@ def test_publish_builds_the_page_and_its_feeds(editor, cat, _quiet, django_captu
         )
         f.go(editor, post, "publish")
     row = Publication.objects.get()
-    assert row.path == "/mikoa/kichwa-cha-habari"
+    assert row.path == "/sw/mikoa/kichwa-cha-habari"
     assert row.article["engagement"]["likes"] is True
     assert (row.article["image"]["base"], row.article["image"]["widths"]) == ("media/a/", [640])
     assert row.article["breadcrumbs"][0]["slug"] == "habari"
@@ -333,9 +333,9 @@ def test_a_category_rename_does_not_leak_unpublished_edits(editor, cat):
     tasks.rebuild_posts([str(post.pk)])
     row = Publication.objects.get()
     assert row.card["headline"] == "Kichwa cha habari"
-    assert row.path == "/taifa/kichwa-cha-habari"
+    assert row.path == "/sw/taifa/kichwa-cha-habari"
     assert row.modified_at >= modified
-    assert redirect_for("/habari/kichwa-cha-habari") == row.path
+    assert redirect_for("/sw/habari/kichwa-cha-habari") == row.path
 
 
 def test_rebuilding_without_changes_does_not_move_the_updated_time(editor, cat):
@@ -355,7 +355,7 @@ def test_translations_point_at_each_other(editor, cat):
     )
     f.go(editor, post, "publish")
     rows = {p.locale: p for p in Publication.objects.all()}
-    assert rows["en"].path == "/en/habari-en/a-headline"
+    assert rows["en"].path == "/habari-en/a-headline"
     assert rows["sw"].article["translations"] == [{"locale": "en", "path": rows["en"].path}]
     assert rows["en"].article["translations"] == [{"locale": "sw", "path": rows["sw"].path}]
 
@@ -375,7 +375,7 @@ def test_a_changed_slug_redirects(editor, cat):
         actor=editor, post_id=post.pk, version=post.version, data={"texts": {"sw": {"slug": "Anwani Mpya!"}}}
     )
     f.go(editor, post, "republish")
-    assert redirect_for("/habari/kichwa-cha-habari") == "/habari/anwani-mpya"
+    assert redirect_for("/sw/habari/kichwa-cha-habari") == "/sw/habari/anwani-mpya"
 
 
 def test_two_posts_with_one_headline_get_different_addresses(editor, cat):

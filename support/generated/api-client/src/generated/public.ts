@@ -646,6 +646,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/notices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description What the bell lists: breaking news, live coverage, new stories and the newsroom's own notices, of the
+         *     last week. The same for everyone; which of them a reader has seen is kept on their device.
+         */
+        get: operations["notices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/push/key": {
         parameters: {
             query?: never;
@@ -1137,6 +1157,29 @@ export interface components {
             body: string;
             /** Format: uuid */
             parent?: string | null;
+        };
+        Notice: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["NoticeKindEnum"];
+            title: string;
+            body: string;
+            /** @description A path on this site, or empty */
+            url: string;
+            image: string;
+            /** Format: date-time */
+            created_at: string;
+        };
+        /**
+         * @description * `live` - live
+         *     * `breaking` - breaking
+         *     * `story` - story
+         *     * `notice` - notice
+         * @enum {string}
+         */
+        NoticeKindEnum: "live" | "breaking" | "story" | "notice";
+        NoticeList: {
+            results: components["schemas"]["Notice"][];
         };
         Offer: {
             enabled: boolean;
@@ -2632,6 +2675,27 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Export"];
+                };
+            };
+        };
+    };
+    notices: {
+        parameters: {
+            query?: {
+                locale?: "en" | "sw";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoticeList"];
                 };
             };
         };

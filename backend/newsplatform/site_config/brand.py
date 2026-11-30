@@ -101,7 +101,7 @@ def manifest(locale: str) -> dict[str, Any]:
         "short_name": brand.identity.brand_name[:12],
         "description": brand.identity.tagline_en if locale == "en" else brand.identity.tagline_sw,
         "lang": locale,
-        "start_url": "/en" if locale == "en" else "/",
+        "start_url": "/" if locale == "en" else "/sw",
         "display": "standalone",
         "background_color": light["bg"],
         "theme_color": light["theme-color"],

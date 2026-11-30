@@ -19,7 +19,11 @@ class TabHeader extends StatelessWidget {
     required this.labels,
     required this.gone,
     required this.onAgain,
+    this.trailing,
   });
+
+  /// Beside search: what the screen adds there (Home: the bell).
+  final Widget? trailing;
 
   final TabController tabs;
   final List<String> labels;
@@ -72,10 +76,16 @@ class TabHeader extends StatelessWidget {
                             child: Opacity(
                               opacity: (1 - t * 1.4).clamp(0, 1),
                               child: Center(
-                                child: RoundButton(
-                                  NewsIcons.search,
-                                  label: Strings.of(context).searchOpen,
-                                  onTap: () => GoRouter.of(context).go('/search?focus=1'),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    RoundButton(
+                                      NewsIcons.search,
+                                      label: Strings.of(context).searchOpen,
+                                      onTap: () => GoRouter.of(context).go('/search?focus=1'),
+                                    ),
+                                    ?trailing,
+                                  ],
                                 ),
                               ),
                             ),

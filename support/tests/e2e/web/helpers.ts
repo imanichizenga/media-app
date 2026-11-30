@@ -11,7 +11,7 @@ export const DESK = { width: 1440, height: 900 };
 
 /** One address of every kind of page, in one language. */
 export async function places(locale: "sw" | "en") {
-  const at = (p: string) => (locale === "sw" ? p : p === "/" ? "/en" : `/en${p}`);
+  const at = (p: string) => (locale === "en" ? p : p === "/" ? "/sw" : `/sw${p}`);
   const [home, nav, live] = await Promise.all([
     api(`home?locale=${locale}`),
     api(`navigation?locale=${locale}`),

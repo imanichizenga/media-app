@@ -102,9 +102,9 @@ test("nothing moves while a page arrives (CLS)", async ({ page }) => {
 
 test("no live coverage and no breaking news: absent, never empty", async ({ page }) => {
   await page.setViewportSize(PHONE);
-  await page.goto("/search");
+  await page.goto("/sw/search");
   expect(await page.locator("main .signal-breaking-bg").count()).toBe(0);
-  await page.goto("/saved");
+  await page.goto("/sw/saved");
   await expect(page.locator("[data-empty]")).toBeVisible();
   expect(
     await page
@@ -115,10 +115,10 @@ test("no live coverage and no breaking news: absent, never empty", async ({ page
 
 test("a page that is not here says so, in its language, as a 404", async ({ page }) => {
   for (const [path, words] of [
-    ["/hakuna/ukurasa", "Habari hii haipo"],
-    ["/en/no/such", "This story is not here"],
-    ["/a/b/c/d", "Habari hii haipo"],
-    ["/latest?cursor=<x>", "Habari hii haipo"],
+    ["/sw/hakuna/ukurasa", "Habari hii haipo"],
+    ["/no/such", "This story is not here"],
+    ["/sw/a/b/c/d", "Habari hii haipo"],
+    ["/sw/latest?cursor=<x>", "Habari hii haipo"],
   ] as const) {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(404);
@@ -129,7 +129,7 @@ test("a page that is not here says so, in its language, as a 404", async ({ page
 
 test("a first-ever visitor on a bad line: inside navigation falls back to the browser", async ({ page }) => {
   const { article } = await places("sw");
-  await ready(page, "/");
+  await ready(page, "/sw");
   await page.route(`http://localhost:3000${article}`, (route) =>
     route.request().isNavigationRequest() ? route.continue() : route.abort(),
   );
