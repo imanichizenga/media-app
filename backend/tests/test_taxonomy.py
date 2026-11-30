@@ -80,9 +80,9 @@ def test_slug_change_redirects_the_section_and_everything_in_it(editor):
     c = make(editor, "Michezo")
     texts = {"sw": {"name": "Spoti", "slug": "spoti"}}
     services.save_category(actor=editor, category=c, parent=None, texts=texts, version=c.version)
-    assert resolve("/michezo") == "/spoti"
-    assert resolve("/michezo/simba-yashinda") == "/spoti/simba-yashinda"
-    assert resolve("/michezo-mengine") is None
+    assert resolve("/sw/michezo") == "/sw/spoti"
+    assert resolve("/sw/michezo/simba-yashinda") == "/sw/spoti/simba-yashinda"
+    assert resolve("/sw/michezo-mengine") is None
 
 
 @pytest.mark.parametrize("slug", ["en", "api", "search", "tag"])
@@ -111,7 +111,7 @@ def test_merge_moves_posts_and_addresses(editor):
     services.merge_category(actor=editor, source=a, target=b)
     assert set(Post.objects.values_list("category", flat=True)) == {b.pk}
     assert not Post.objects.get(pk=second.pk).secondary_categories.exists()
-    assert resolve("/kandanda/x") == "/soka/x"
+    assert resolve("/sw/kandanda/x") == "/sw/soka/x"
     assert not Category.objects.filter(pk=a.pk).exists()
     assert first.pk
 

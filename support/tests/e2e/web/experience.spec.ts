@@ -22,20 +22,20 @@ test.describe("what makes the site pleasant to use", () => {
 
   test("from You into one of the site's pages, and straight back", async ({ page }) => {
     await page.setViewportSize(PHONE);
-    await ready(page, "/profile");
+    await ready(page, "/sw/profile");
     await expect(page.locator("[data-back]")).toHaveCount(0); // a place of the foot is where one goes back to
     await page.locator('main a[href="/privacy"]').click();
     await expect(page).toHaveURL(/\/privacy$/);
     await page.getByRole("link", { name: "Rudi" }).click();
     await expect(page).toHaveURL(/\/profile$/);
     // Opened directly, the arrow still goes to You.
-    await ready(page, "/privacy");
+    await ready(page, "/sw/privacy");
     await expect(page.getByRole("link", { name: "Rudi" })).toHaveAttribute("href", "/profile");
   });
 
   test("a section's stories slide by, and its last card goes to the whole section", async ({ page }) => {
     await page.setViewportSize(DESK);
-    await ready(page, "/");
+    await ready(page, "/sw");
     const rail = page.locator("[data-rail]").first();
     await rail.scrollIntoViewIfNeeded();
     const next = rail.locator('[data-tabs-go="1"]');
@@ -71,7 +71,7 @@ test.describe("what makes the site pleasant to use", () => {
     await expect(page.locator(`section.breaking a[href="${hot[0].path}"]`)).toHaveCount(0);
     if (hot.length > 1) {
       await page.clock.install();
-      await ready(page, "/");
+      await ready(page, "/sw");
       const bar = page.locator("[data-breaking]");
       await expect(bar.locator("[data-slide][data-on]")).toHaveAttribute("data-slide", "0");
       await page.mouse.move(0, 0);
@@ -86,7 +86,7 @@ test.describe("what makes the site pleasant to use", () => {
 
   test("a line under the top says how far down one is", async ({ page }) => {
     await page.setViewportSize(PHONE);
-    await ready(page, "/");
+    await ready(page, "/sw");
     const scale = () =>
       page.evaluate(() => {
         const m = /matrix\(([\d.]+)/.exec(

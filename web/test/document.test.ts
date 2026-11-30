@@ -15,7 +15,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe("the document layer", () => {
   test("a page that cannot be made is a designed 503 the CDN does not keep", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
-    const res = await ask("/siasa");
+    const res = await ask("/sw/siasa");
     expect(res.status).toBe(503);
     expect(res.headers.get("cache-control")).toBe("no-store");
     expect(res.headers.get("retry-after")).toBe("30");
@@ -25,11 +25,11 @@ describe("the document layer", () => {
     const html = await res.text();
     expect(inlineScripts(html)).toEqual([]);
     expect(html).toContain('lang="sw"');
-    expect(html).toContain('href="/siasa"');
+    expect(html).toContain('href="/sw/siasa"');
   });
   test("an error of the page's own is a 503 too, in its language", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("boom", { status: 500 })));
-    const res = await ask("/en/politics");
+    const res = await ask("/politics");
     expect(res.status).toBe(503);
     expect(await res.text()).toContain('lang="en"');
   });

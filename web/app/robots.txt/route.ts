@@ -11,9 +11,9 @@ export function GET() {
         "Disallow: /api/",
         // Device-local pages: nothing in them for anyone else.
         "Disallow: /saved",
-        "Disallow: /en/saved",
+        "Disallow: /sw/saved",
         "Disallow: /profile",
-        "Disallow: /en/profile",
+        "Disallow: /sw/profile",
         "",
         `Sitemap: ${absolute("/sitemap.xml")}`,
         `Sitemap: ${absolute("/sitemaps/news.xml")}`,

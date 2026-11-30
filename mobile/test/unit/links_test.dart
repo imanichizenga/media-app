@@ -4,8 +4,10 @@ import 'package:news_app/app/links.dart';
 import '../support/fake_api.dart';
 
 void main() {
+  // English at the root, Swahili under /sw (ADR-0053); an old /en address is still English.
   const cases = <String, Place>{
     '/': TabPlace('/'),
+    '/sw': TabPlace('/'),
     '/en': TabPlace('/'),
     '/video': TabPlace('/video'),
     '/shorts': TabPlace('/video'),
@@ -13,20 +15,21 @@ void main() {
     '/saved': TabPlace('/saved'),
     '/profile': TabPlace('/profile'),
     '/latest': TabPlace('/'),
-    '/biashara': ListPlace('category', 'sw', 'biashara'),
-    '/en/business': ListPlace('category', 'en', 'business'),
-    '/tag/ajira': ListPlace('tag', 'sw', 'ajira'),
-    '/en/story/elections': ListPlace('story', 'en', 'elections'),
-    '/author/asha': ListPlace('author', 'sw', 'asha'),
-    '/siasa/kichwa-cha-habari': ArticlePlace('sw', 'siasa', 'kichwa-cha-habari'),
+    '/sw/biashara': ListPlace('category', 'sw', 'biashara'),
+    '/business': ListPlace('category', 'en', 'business'),
+    '/sw/tag/ajira': ListPlace('tag', 'sw', 'ajira'),
+    '/story/elections': ListPlace('story', 'en', 'elections'),
+    '/sw/author/asha': ListPlace('author', 'sw', 'asha'),
+    '/sw/siasa/kichwa-cha-habari': ArticlePlace('sw', 'siasa', 'kichwa-cha-habari'),
+    '/politics/headline': ArticlePlace('en', 'politics', 'headline'),
+    '/politics/headline?utm=x#y': ArticlePlace('en', 'politics', 'headline'),
     '/en/politics/headline': ArticlePlace('en', 'politics', 'headline'),
-    '/en/politics/headline?utm=x#y': ArticlePlace('en', 'politics', 'headline'),
   };
   cases.forEach((path, place) => test(path, () => expect(parsePlace(path), place)));
 
   for (final path in [
     '/privacy',
-    '/en/terms',
+    '/sw/terms',
     '/api/v1/x',
     '/media/x/y',
     '/a/b/c',

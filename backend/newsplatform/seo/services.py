@@ -37,7 +37,34 @@ def resolve(path: str) -> str | None:
             break
         seen.add(found)
         current = found
+    if current == path:
+        current = _before_english_first(path) or path
     return current if current != path else None
+
+
+def _before_english_first(path: str) -> str | None:
+    """Addresses from before English moved to the root (ADR-0053). English ones lose their /en. A Swahili one
+    had no prefix, so it is asked for only once the English site has nothing there, and goes under /sw if it
+    is there."""
+    if path == "/en" or path.startswith("/en/"):
+        return path[3:] or "/"
+    if path == "/" or path == "/sw" or path.startswith("/sw/"):
+        return None
+    from newsplatform.content.models import Publication
+
+    there = f"/sw{path.rstrip('/')}"
+    first = path.strip("/").split("/")[0]
+    if first in SITE_PLACES | PAGE_KEYS:
+        return there
+    if Publication.objects.filter(path=there).exists():
+        return there
+    if Publication.objects.filter(locale="sw", path__startswith=f"{there}/").exists():
+        return there  # a section
+    return None
+
+
+SITE_PLACES = {"tag", "story", "author", "latest", "video", "shorts", "search", "saved", "profile"}
+PAGE_KEYS = {"about", "editorial-policy", "corrections", "contact", "privacy", "terms"}
 
 
 def _step(path: str) -> str | None:

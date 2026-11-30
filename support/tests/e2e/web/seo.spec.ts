@@ -74,7 +74,7 @@ test("the other language's page points back", async ({ request }) => {
 test("one strict policy, the same for every reader, and nothing inline runs on any page", async ({
   request,
 }) => {
-  const [a, b] = [await request.get("/"), await request.get("/")];
+  const [a, b] = [await request.get("/sw"), await request.get("/sw")];
   const csp = a.headers()["content-security-policy"] ?? "";
   // The policy a reader gets is exactly the one lib/csp.ts writes; no nonce, so a cached page gives nothing away.
   expect(csp).toBe(policy({ local: true }));
@@ -141,9 +141,9 @@ test("a browser runs the page under the policy without a single violation", asyn
     if (/^CSP |Content Security Policy|TrustedHTML|Trusted Type/i.test(m.text())) refused.push(m.text());
   });
   const { article, video, live } = await places("sw");
-  for (const path of ["/", article, video, live, "/en"]) if (path) await ready(page, path);
+  for (const path of ["/sw", article, video, live, "/"]) if (path) await ready(page, path);
   // Moving inside the site parses a document through the Trusted Types policy.
-  await ready(page, "/");
+  await ready(page, "/sw");
   await page.locator("main a[href^='/']").first().click();
   await page.waitForLoadState("networkidle");
   expect(refused).toEqual([]);
@@ -151,14 +151,14 @@ test("a browser runs the page under the policy without a single violation", asyn
 
 test("cached pages hold nothing personal: any reader gets the same", async ({ request }) => {
   const read = async (headers: Record<string, string>) =>
-    (await (await request.get("/", { headers })).text()).replace(/dakika \d+|saa \d+/g, "");
+    (await (await request.get("/sw", { headers })).text()).replace(/dakika \d+|saa \d+/g, "");
   expect(await read({ cookie: "x=1; scheme=dark", "user-agent": "one" })).toBe(
     await read({ "user-agent": "two" }),
   );
 });
 
 test("an internal request cannot be made from outside", async ({ request }) => {
-  const res = await request.get("/", { headers: { "x-internal": "guess", "x-path": "/privacy" } });
+  const res = await request.get("/sw", { headers: { "x-internal": "guess", "x-path": "/privacy" } });
   expect(await res.text()).not.toContain('<link rel="canonical" href="http://localhost:3000/privacy"');
   expect((await request.get("/document")).status()).toBe(404);
   expect((await request.get("/missing")).status()).toBe(404);

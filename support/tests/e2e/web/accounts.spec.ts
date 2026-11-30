@@ -33,13 +33,13 @@ test.describe("readers' accounts (ADR-0050)", () => {
     await expect(page.locator("#toast")).toHaveText("Karibu, Asha Majaribio!");
     await expect(heart).toHaveAttribute("aria-pressed", "true");
     // The You place wears the reader's initial (an article's foot is its own actions: Home has the places).
-    await ready(page, "/");
+    await ready(page, "/sw");
     await expect(page.locator("[data-bar] [data-me-badge]")).toHaveText("A");
   });
 
   test("a wrong code says how many tries are left", async ({ page }) => {
     await page.setViewportSize(PHONE);
-    await ready(page, "/profile");
+    await ready(page, "/sw/profile");
     await page.getByRole("button", { name: "Ingia" }).click();
     await page.locator('[data-form="phone"] input[name=phone]').fill(fresh());
     await page.locator('[data-form="phone"] button[type=submit]').click();
@@ -54,7 +54,7 @@ test.describe("readers' accounts (ADR-0050)", () => {
 
   test("a signed-in reader comments, replies and deletes; the count follows", async ({ page }) => {
     const { article } = await places("sw");
-    await ready(page, "/profile");
+    await ready(page, "/sw/profile");
     await page.getByRole("button", { name: "Ingia" }).click();
     await signIn(page, fresh(), "Baraka Mtoa Maoni");
     await ready(page, article ?? "/");
@@ -81,7 +81,7 @@ test.describe("readers' accounts (ADR-0050)", () => {
     await stats.getByRole("button").click();
     await expect(page.getByRole("dialog", { name: "Waliosoma habari hii" })).toBeVisible();
     await page.keyboard.press("Escape");
-    await ready(page, "/");
+    await ready(page, "/sw");
     // On cards the counts are on the first line, never over the picture.
     await expect(
       page.locator('[data-counts]:not([hidden]) [data-c="views"]:not([hidden])').first(),
@@ -89,7 +89,7 @@ test.describe("readers' accounts (ADR-0050)", () => {
   });
 
   test("the sheet is accessible, and closes with Escape", async ({ page }) => {
-    await ready(page, "/profile");
+    await ready(page, "/sw/profile");
     await page.getByRole("button", { name: "Ingia" }).click();
     const { violations } = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
@@ -101,7 +101,7 @@ test.describe("readers' accounts (ADR-0050)", () => {
   });
 
   test("signing out from You", async ({ page }) => {
-    await ready(page, "/profile");
+    await ready(page, "/sw/profile");
     await page.getByRole("button", { name: "Ingia" }).click();
     await signIn(page);
     await expect(page.locator("[data-reader]")).toBeVisible();

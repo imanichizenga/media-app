@@ -129,21 +129,21 @@ test("skeletons and states", async ({ browser }) => {
     const context = await browser.newContext({ viewport: size });
     const page = await context.newPage();
     await fresh(page);
-    await ready(page, "/skeletons");
+    await ready(page, "/sw/skeletons");
     await shoot(page, `home--skeleton--${device}-light-sw`);
     await ready(page, at.missing as string);
     await shoot(page, `missing--404--${device}-light-sw`);
     // A section with nothing in it yet: designed, never blank.
-    await ready(page, "/kilimo-hai");
+    await ready(page, "/sw/kilimo-hai");
     await shoot(page, `category--empty--${device}-light-sw`);
     // The page readers get when a page cannot be made (the document layer's 503), as the server writes it.
-    await page.route("**/siasa", (r) =>
-      r.fulfill({ status: 503, contentType: "text/html", body: failurePage("/siasa", null) }),
+    await page.route("**/sw/siasa", (r) =>
+      r.fulfill({ status: 503, contentType: "text/html", body: failurePage("/sw/siasa", null) }),
     );
-    await page.goto("/siasa");
+    await page.goto("/sw/siasa");
     await shoot(page, `siasa--503--${device}-light-sw`);
-    await page.unroute("**/siasa");
-    await ready(page, "/");
+    await page.unroute("**/sw/siasa");
+    await ready(page, "/sw");
     await context.setOffline(true);
     await page.locator("[data-offline]").waitFor();
     await shoot(page, `home--offline--${device}-light-sw`);

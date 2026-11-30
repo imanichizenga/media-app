@@ -67,11 +67,11 @@ def test_a_page_is_public_only_when_published(editor, told, public, django_captu
     res = public("content/pages/privacy?locale=en")
     assert res.status_code == 200
     body = res.json()
-    assert (body["title"], body["path"]) == ("Privacy", "/en/privacy")
-    assert body["translations"] == [{"locale": "sw", "path": "/privacy"}]
+    assert (body["title"], body["path"]) == ("Privacy", "/privacy")
+    assert body["translations"] == [{"locale": "sw", "path": "/sw/privacy"}]
     assert "page-privacy" in res["Surrogate-Key"]
-    assert public("content/pages").json()["results"][0]["path"] == "/privacy"
-    assert told == [(["pages", "page-privacy"], ["/privacy", "/en/privacy"])]
+    assert public("content/pages").json()["results"][0]["path"] == "/sw/privacy"
+    assert told == [(["pages", "page-privacy"], ["/sw/privacy", "/privacy"])]
 
 
 def test_saving_changes_nothing_for_readers_and_going_back_is_publishing_an_older_revision(

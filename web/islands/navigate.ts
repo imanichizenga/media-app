@@ -219,7 +219,7 @@ export function begin(arrive: () => void, leave: () => void) {
   const idle = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500));
   addEventListener("load", () =>
     idle(() => {
-      skeletons = fetch(english() ? "/en/skeletons" : "/skeletons", { credentials: "same-origin" })
+      skeletons = fetch(english() ? "/skeletons" : "/sw/skeletons", { credentials: "same-origin" })
         .then(async (r) => (r.ok ? parse(await r.text()) : null))
         .catch(() => null);
     }),

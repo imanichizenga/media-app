@@ -37,7 +37,7 @@ void main() {
     'explore' => await p.go('/search'),
     'saved' => await p.go('/saved'),
     'you' => await p.go('/profile'),
-    'category' => await p.push(locale == 'sw' ? '/biashara' : '/en/business'),
+    'category' => await p.push(locale == 'sw' ? '/sw/biashara' : '/business'),
     _ => throw ArgumentError(screen),
   };
 
@@ -131,7 +131,7 @@ void main() {
       });
       testWidgets('a journalist $name', (t) async {
         final p = await start(t, dpr: 1, photographs: false, scheme: scheme, locale: locale);
-        await p.push(locale == 'sw' ? '/author/mwandishi' : '/en/author/mwandishi');
+        await p.push(locale == 'sw' ? '/sw/author/mwandishi' : '/author/mwandishi');
         await golden(t, 'signature/author-loaded-$name');
       });
       for (final (state, config) in [

@@ -35,17 +35,17 @@ test("a story changed in the admin changes on the website", async ({ browser, re
   await editor.getByRole("button", { name: "Publish", exact: true }).click();
   await expect(editor.getByText("Published.", { exact: true })).toBeVisible();
   await expect
-    .poll(async () => (await (await request.get("/about")).text()).includes("Kuhusu Mfano"), {
+    .poll(async () => (await (await request.get("/sw/about")).text()).includes("Kuhusu Mfano"), {
       timeout: 20_000,
     })
     .toBe(true);
-  expect(await (await request.get("/")).text()).toContain("Kuhusu Mfano");
+  expect(await (await request.get("/sw")).text()).toContain("Kuhusu Mfano");
   await editor.getByRole("button", { name: "Withdraw" }).click();
   await editor.getByRole("dialog").getByRole("button", { name: "Withdraw" }).click();
   await expect(editor.getByText("Withdrawn. Readers no longer see this page.")).toBeVisible();
-  await expect.poll(async () => (await request.get("/about")).status(), { timeout: 20_000 }).toBe(404);
+  await expect.poll(async () => (await request.get("/sw/about")).status(), { timeout: 20_000 }).toBe(404);
   await editor.getByRole("button", { name: "Publish", exact: true }).click();
-  await expect.poll(async () => (await request.get("/about")).status(), { timeout: 20_000 }).toBe(200);
+  await expect.poll(async () => (await request.get("/sw/about")).status(), { timeout: 20_000 }).toBe(200);
 });
 
 const sign = (body: string, ago = 0) =>
@@ -79,7 +79,7 @@ test("the website obeys a signed order, once, for five minutes", async ({ reques
 });
 
 test("the theme published in the admin is the website's", async ({ request }) => {
-  const html = await (await request.get("/")).text();
+  const html = await (await request.get("/sw")).text();
   const { theme } = await (await fetch("http://127.0.0.1:8010/api/v1/site-config")).json();
   expect(html).toContain(`href="${theme.css}"`);
   expect((await request.get(theme.css)).status()).toBe(200);
